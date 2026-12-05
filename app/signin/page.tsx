@@ -49,7 +49,7 @@ function SignInInner() {
 
         <h1 className="font-mono text-2xl font-bold text-slate-100 mb-2">Sign in or sign up</h1>
         <p className="text-sm text-slate-500 mb-6">
-          Use one username and password. If you're new, this acts like sign up automatically.
+          Use one username and password. If you&apos;re new, this acts like sign up automatically.
         </p>
 
         {session?.user ? (

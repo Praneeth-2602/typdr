@@ -111,7 +111,7 @@ export function AuthButtons() {
     return () => {
       active = false;
     };
-  }, [open, session?.user?.id]);
+  }, [open, session?.user]);
 
   if (status === "loading") {
     return <span className="font-mono text-xs text-slate-500">Loading…</span>;

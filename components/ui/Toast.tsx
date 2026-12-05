@@ -59,8 +59,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 
   // Cleanup on unmount
   useEffect(() => {
+    const timers = timerRefs.current;
     return () => {
-      timerRefs.current.forEach(clearTimeout);
+      timers.forEach(clearTimeout);
     };
   }, []);
 

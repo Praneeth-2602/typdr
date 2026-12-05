@@ -238,7 +238,7 @@ export function TypingBox({
   useEffect(() => () => { if (timerRef.current) clearInterval(timerRef.current); }, []);
 
   // ── Render helpers ────────────────────────────────────────────────────────
-  const allChars  = [...text.split(""), ...typed.slice(text.length, text.length + MAX_EXTRA_CHARS).split("")];
+  const allChars = useMemo(() => [...text.split(""), ...typed.slice(text.length, text.length + MAX_EXTRA_CHARS).split("")], [text, typed]);
   const allStates: CharState[] = [...charStates, ...Array(extraCount).fill("extra" as CharState)];
 
   const renderTokens = useMemo<RenderToken[]>(() => {

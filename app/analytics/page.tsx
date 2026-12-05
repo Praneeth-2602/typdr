@@ -103,28 +103,6 @@ export default function AnalyticsPage() {
   const [serverCachedDrill, setServerCachedDrill] = useState<{ text: string; weakKeys: string[]; mode: string } | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
 
-  // Show loader while checking auth or loading server data
-  if (status === "loading") {
-    return <PageLoader />;
-  }
-
-  const avgWpm      = getAverageWpm();
-  const topWpm      = getTopWpm();
-  const bestScore   = getBestScore();
-  const recentAverageScore = getRecentAverageScore();
-  const weakKeyStats = getWeakKeys(5);
-  const strongKeyStats = getStrongKeys(5);
-  const weakKeys    = getWeakestKeys(5);
-  const slowBigrams = getSlowestBigrams(5);
-  const heatmap     = getKeyHeatmap();
-  const streakInfo  = getStreakInfo();
-  const wpmHistory  = getWpmHistory();
-  const streakDays  = getStreakDays();
-  const wpmTrend    = getAccuracyTrend();
-  const displayedWeakKeys = serverWeakKeys ?? weakKeyStats;
-  const displayedStrongKeys = serverStrongKeys ?? strongKeyStats;
-  const displayedStreak = serverStreak ?? streakInfo;
-
   useEffect(() => {
     setLayout(loadSavedLayout());
   }, []);
@@ -184,6 +162,28 @@ export default function AnalyticsPage() {
       active = false;
     };
   }, [status, session?.user?.id]);
+
+  // Show loader while checking auth or loading server data
+  if (status === "loading") {
+    return <PageLoader />;
+  }
+
+  const avgWpm      = getAverageWpm();
+  const topWpm      = getTopWpm();
+  const bestScore   = getBestScore();
+  const recentAverageScore = getRecentAverageScore();
+  const weakKeyStats = getWeakKeys(5);
+  const strongKeyStats = getStrongKeys(5);
+  const weakKeys    = getWeakestKeys(5);
+  const slowBigrams = getSlowestBigrams(5);
+  const heatmap     = getKeyHeatmap();
+  const streakInfo  = getStreakInfo();
+  const wpmHistory  = getWpmHistory();
+  const streakDays  = getStreakDays();
+  const wpmTrend    = getAccuracyTrend();
+  const displayedWeakKeys = serverWeakKeys ?? weakKeyStats;
+  const displayedStrongKeys = serverStrongKeys ?? strongKeyStats;
+  const displayedStreak = serverStreak ?? streakInfo;
 
   const totalSessions = sessions.length;
   const totalMinutes  = Math.round(sessions.reduce((acc, s) => acc + s.duration, 0) / 60);

@@ -220,7 +220,7 @@ export default function ProfilePage() {
               Sign in to view your profile
             </h2>
             <p className="text-slate-500 font-mono text-sm mb-6">
-              Your stats, streak, and history are saved when you're signed in.
+              Your stats, streak, and history are saved when you&apos;re signed in.
             </p>
             <Link
               href="/signin"
